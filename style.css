@@ -1,0 +1,421 @@
+/* =========================
+VARIÁVEIS
+========================= */
+:root {
+  --primary-color: #1e90ff;
+  --secondary-color: #e3f2fd;
+  --dark-color: #222;
+  --text-color: #333;
+  --bg-color: #f4f4f4;
+
+  --spacing: 15px;
+  --radius: 8px;
+}
+
+
+/* =========================
+RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+/* =========================
+BASE
+========================= */
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+
+/* =========================
+HEADER
+========================= */
+.header {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 15px;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-menu ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+.nav-menu a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+  transition: 0.3s;
+}
+
+.nav-menu a:hover {
+  opacity: 0.7;
+}
+
+main {
+  margin-top: 100px;
+}
+
+
+/* =========================
+BANNER
+========================= */
+.banner {
+  background-color: var(--secondary-color);
+  padding: 20px;
+  margin: 10px;
+  border-radius: var(--radius);
+  text-align: center;
+  animation: fadeIn 1s ease-in;
+}
+
+
+/* =========================
+PRODUTOS
+========================= */
+.products {
+  padding: 20px;
+}
+
+.products h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.product-card {
+  background-color: white;
+  padding: 15px;
+  border-radius: var(--radius);
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.product-card img {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+.product-card button {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.product-card button:hover {
+  opacity: 0.8;
+}
+
+
+/* =========================
+CARRINHO
+========================= */
+.cart {
+  background-color: white;
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: var(--radius);
+  max-width: 500px;
+}
+
+#cart-list li {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+
+/* =========================
+MINI CARRINHO
+========================= */
+.mini-cart {
+  position: fixed;
+  top: 15px;
+  right: 20px;
+  background: white;
+  padding: 8px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  z-index: 2000;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+#cart-count {
+  background: red;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  margin-left: 5px;
+}
+
+#remover {
+  background-color: #d31d1d;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: var(--radius);
+}
+
+#remover:hover {
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+.mini-cart-dropdown {
+  display: none;
+  position: absolute;
+  top: 40px;
+  right: 0;
+  width: 220px;
+  background: white;
+  border-radius: var(--radius);
+  padding: 10px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+  color: var(--text-color);
+}
+
+.mini-cart:hover .mini-cart-dropdown {
+  display: block;
+}
+
+.mini-cart-dropdown ul {
+  list-style: none;
+  padding: 0;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+
+/* =========================
+POP-UP / MODAL (<dialog>)
+========================= */
+#popup {
+  border: none;
+  border-radius: var(--radius);
+  padding: 24px;
+  max-width: 420px;
+  width: 90%;
+  margin: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+#popup::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+#confirmar-compra {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+
+#cancelar-compra {
+  background-color: #f44336;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+
+#fechar-popup {
+  background-color: #ccc;
+  color: black;
+  border: none;
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+
+#popup-cart-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+#popup-total {
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+
+/* =========================
+SOBRE
+========================= */
+.about {
+  padding: 20px;
+}
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.promo-video,
+.location {
+  background: white;
+  padding: 20px;
+  border-radius: var(--radius);
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.about-title,
+.about-text {
+  text-align: center;
+}
+
+
+/* =========================
+CONTATO
+========================= */
+.contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+.contact form,
+.todo {
+  background: white;
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+}
+
+.contact form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact input {
+  padding: 10px;
+  border-radius: var(--radius);
+  border: 1px solid #ccc;
+}
+
+.contact button {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.contact button:hover {
+  opacity: 0.8;
+}
+
+.todo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+}
+
+.todo input {
+  padding: 10px;
+  border-radius: var(--radius);
+  border: 1px solid #ccc;
+}
+
+.todo button {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+#lista-tarefas {
+  list-style: none;
+  padding: 0;
+}
+
+#lista-tarefas li {
+  background: var(--secondary-color);
+  padding: 8px;
+  border-radius: var(--radius);
+}
+
+
+/* =========================
+FOOTER
+========================= */
+footer {
+  background-color: var(--dark-color);
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+
+/* =========================
+ANIMAÇÃO
+========================= */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
